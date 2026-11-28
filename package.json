@@ -1,0 +1,37 @@
+{
+  "name": "stockmate",
+  "version": "1.0.0",
+  "description": "Local desktop inventory management for small teams",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "web": "vite",
+    "build": "vite build",
+    "package": "npm run build && electron-builder",
+    "test": "node --test tests/**/*.test.cjs",
+    "lint": "eslint . --ext js,jsx,cjs"
+  },
+  "build": {
+    "appId": "com.adral.stockmate",
+    "productName": "StockMate",
+    "files": ["dist/renderer/**/*", "electron/**/*", "package.json"],
+    "mac": {"target": ["dmg"]},
+    "win": {"target": ["nsis"]}
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "better-sqlite3": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "eslint": "latest",
+    "eslint-plugin-react": "latest",
+    "wait-on": "latest"
+  }
+}
